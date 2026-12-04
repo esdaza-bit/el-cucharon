@@ -226,7 +226,185 @@ $('#btn-font-down').addEventListener('click', () => {
   aplicarEscala();
 });
 
-/* ARRANQUE */
+/* ==========================================================
+   3. CONSUMO DE API EXTERNA (TheMealDB) con async/await
+   ========================================================== */
+const formApi = $('#form-api');
+const inputApi = $('#api-busqueda');
+const estadoApi = $('#estado-api');
+const resultadosApi = $('#resultados-api');
+
+function mostrarEstado(tipo, mensaje) {
+  estadoApi.className = `status status-${tipo}`;
+  estadoApi.innerHTML = tipo === 'loading'
+    ? `<span class="spinner" aria-hidden="true"></span> ${mensaje}`
+    : mensaje;
+}
+
+async function pedirApi(ruta) {
+  const respuesta = await fetch(`${API_BASE}/${ruta}`);
+  if (!respuesta.ok) {
+    throw new Error(`El servidor respondió con el código ${respuesta.status}`);
+  }
+  const datos = await respuesta.json();
+  return datos.meals; // null si no hay resultados
+}
+
+function ingredientesDe(plato) {
+  const lista = [];
+  for (let i = 1; i <= 20; i++) {
+    const ing = plato[`strIngredient${i}`];
+    const med = plato[`strMeasure${i}`];
+    if (ing && ing.trim()) lista.push(`${med ? med.trim() + ' ' : ''}${ing.trim()}`);
+  }
+  return lista;
+}
+
+function pintarPlatosApi(platos) {
+  resultadosApi.innerHTML = '';
+  platos.forEach((plato) => {
+    const li = document.createElement('li');
+    li.className = 'card card-api';
+    const ingredientes = ingredientesDe(plato);
+    li.innerHTML = `
+      <img class="card-img" src="${plato.strMealThumb}" alt="Foto del plato ${plato.strMeal}" loading="lazy" width="250" height="250">
+      <div class="card-body">
+        <h4 class="card-title">${plato.strMeal}</h4>
+        <ul class="tags">
+          <li class="tag">${plato.strCategory || 'Sin categoría'}</li>
+          <li class="tag">🌍 ${plato.strArea || 'Internacional'}</li>
+        </ul>
+        <details class="api-details">
+          <summary>Ingredientes (${ingredientes.length})</summary>
+          <ul class="ingredients">${ingredientes.map((i) => `<li>${i}</li>`).join('')}</ul>
+        </details>
+      </div>`;
+    resultadosApi.appendChild(li);
+  });
+}
+
+async function buscarPlatos(termino) {
+  mostrarEstado('loading', `Buscando «${termino}» en TheMealDB…`);
+  resultadosApi.innerHTML = '';
+  try {
+    const platos = await pedirApi(`search.php?s=${encodeURIComponent(termino)}`);
+    if (!platos) {
+      mostrarEstado('empty', `No se han encontrado recetas para «${termino}». Prueba con otra palabra en inglés.`);
+      return;
+    }
+    const primeros = platos.slice(0, 9);
+    pintarPlatosApi(primeros);
+    mostrarEstado('ok', `✔ ${platos.length} receta(s) encontradas${platos.length > 9 ? ' (mostrando 9)' : ''}.`);
+  } catch (error) {
+    console.error('Error al consultar la API:', error);
+    mostrarEstado('error', '⚠ No se ha podido conectar con el servicio de recetas. Revisa tu conexión e inténtalo de nuevo.');
+  }
+}
+
+async function recetaAleatoria() {
+  mostrarEstado('loading', 'Buscando una receta sorpresa…');
+  resultadosApi.innerHTML = '';
+  try {
+    const platos = await pedirApi('random.php');
+    if (!platos) throw new Error('Respuesta vacía');
+    pintarPlatosApi(platos);
+    mostrarEstado('ok', `✔ Hoy te proponemos: ${platos[0].strMeal}`);
+  } catch (error) {
+    console.error('Error al consultar la API:', error);
+    mostrarEstado('error', '⚠ No se ha podido cargar la receta sorpresa. Inténtalo de nuevo en unos segundos.');
+  }
+}
+
+formApi.addEventListener('submit', (e) => {
+  e.preventDefault();
+  const termino = inputApi.value.trim();
+  if (termino.length < 2) {
+    inputApi.classList.add('is-invalid');
+    mostrarEstado('error', 'Escribe al menos 2 letras para buscar.');
+    inputApi.focus();
+    return;
+  }
+  inputApi.classList.remove('is-invalid');
+  buscarPlatos(termino);
+});
+
+inputApi.addEventListener('input', () => {
+  if (inputApi.value.trim().length >= 2) inputApi.classList.remove('is-invalid');
+});
+
+$('#btn-aleatoria').addEventListener('click', recetaAleatoria);
+
+// El botón "Receta sorpresa" del inicio también lanza la petición
+$('.hero .btn-secondary').addEventListener('click', recetaAleatoria);
+
+/* ==========================================================
+   4. PLANIFICADOR SEMANAL (formulario con validación)
+   ========================================================== */
+const formPlan = $('#form-plan');
+const btnPlan = $('#btn-plan');
+const selectReceta = $('#plan-receta');
+const tablaMenu = $('#tabla-menu');
+const estadoPlan = $('#estado-plan');
+
+// Rellena el desplegable con las recetas de la casa
+[...RECETAS]
+  .sort((a, b) => a.nombre.localeCompare(b.nombre, 'es'))
+  .forEach((r) => selectReceta.add(new Option(r.nombre, r.nombre)));
+
+// Validación en tiempo real: el botón solo se activa si todo es válido
+formPlan.addEventListener('input', (e) => {
+  e.target.classList.add('touched');
+  btnPlan.disabled = !formPlan.checkValidity();
+});
+formPlan.addEventListener('change', (e) => {
+  e.target.classList.add('touched');
+  btnPlan.disabled = !formPlan.checkValidity();
+});
+
+formPlan.addEventListener('submit', (e) => {
+  e.preventDefault();
+  if (!formPlan.checkValidity()) {
+    formPlan.reportValidity();
+    return;
+  }
+
+  const datos = new FormData(formPlan);
+  const vacia = $('.empty-row', tablaMenu);
+  if (vacia) vacia.remove();
+
+  const tr = document.createElement('tr');
+  tr.innerHTML = `
+    <th scope="row">${datos.get('dia')}</th>
+    <td>${datos.get('receta')}</td>
+    <td>${datos.get('comensales')}</td>
+    <td><button type="button" class="icon-btn btn-borrar" aria-label="Quitar ${datos.get('receta')} del ${datos.get('dia')}">🗑</button></td>`;
+  tablaMenu.appendChild(tr);
+
+  estadoPlan.className = 'status status-ok';
+  estadoPlan.textContent = `✔ ${datos.get('nombre')}, has añadido «${datos.get('receta')}» al ${datos.get('dia').toLowerCase()}.`;
+
+  // Limpiamos solo día, receta y comensales; nombre y email se mantienen
+  $('#plan-dia').value = '';
+  selectReceta.value = '';
+  $('#plan-comensales').value = 2;
+  $$('select', formPlan).forEach((s) => s.classList.remove('touched'));
+  btnPlan.disabled = true;
+});
+
+tablaMenu.addEventListener('click', (e) => {
+  const boton = e.target.closest('.btn-borrar');
+  if (!boton) return;
+  boton.closest('tr').remove();
+  if (!tablaMenu.children.length) {
+    tablaMenu.innerHTML = '<tr class="empty-row"><td colspan="4">Todavía no has añadido ningún plato.</td></tr>';
+  }
+  estadoPlan.className = 'status status-empty';
+  estadoPlan.textContent = 'Plato eliminado del menú.';
+});
+
+/* ==========================================================
+   ARRANQUE
+   ========================================================== */
 aplicarTema(leer('cucharon-tema') === 'oscuro');
 aplicarEscala();
 filtrarRecetas();
