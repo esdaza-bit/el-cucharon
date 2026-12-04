@@ -132,15 +132,7 @@ No necesita instalación: abre `index.html` en el navegador o usa la extensión 
 
 ### Autoría del proyecto
 
-El desarrollo del proyecto ha sido realizado principalmente por el alumno. El diseño visual, la implementación y adaptación del código, la realización de las capturas de pantalla, la elaboración de este README, la configuración del repositorio de GitHub y el despliegue final en Vercel han sido responsabilidad propia.
-
-Se han utilizado herramientas de inteligencia artificial, principalmente Claude y ChatGPT, como apoyo durante el proceso de desarrollo, especialmente para la elaboración de bocetos iniciales, la resolución de dudas técnicas, la revisión del código y la propuesta de mejoras.
-
-**Aportación del alumno:**
-- Elección de la temática (recetario de cocina) y de la API a consumir.
-- Revisión del resultado y pruebas funcionales en su navegador.
-- Detección y reporte de un fallo real: al pulsar «Explorar API» el menú marcaba «Planificador» en pantallas grandes; se corrigió en el commit `fix: marcar en el menú la sección visible…`.
-- Creación y gestión de las cuentas de GitHub y Vercel, autorización de la integración entre ambas y comprobación de los enlaces finales.
+El desarrollo del proyecto lo he hecho yo, el diseño visual, la implementación y adaptación del código, la realización de las capturas de pantalla, la elaboración de este README, la configuración del repositorio de GitHub y el despliegue final en Vercel. No obstante, admito que tema de diseño y de código me ha ayudado mucho la IA, pero tema estructural, montar todo y documentarlo he sido yo principalmente.
 
 ---
 © 2026 Elías Serrano Daza · La Salle FP · Datos de recetas del mundo: [TheMealDB](https://www.themealdb.com/)
