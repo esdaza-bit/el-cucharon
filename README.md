@@ -95,15 +95,37 @@ Formulario accesible con `label for` + `id`: nombre, email, **día (select)**, *
 - **CSS:** Mobile-First con `min-width` en `em` (40em tablet, 64em escritorio). **Grid** para el layout global (body, main, hero, rejillas de tarjetas, formularios) y **Flexbox** para los componentes (cabecera, botones, tarjetas, chips). Variables en `:root` para colores, tipografías, espaciados, sombras y transiciones. Unidades relativas, márgenes mínimos de 8px/16px y objetivos táctiles de 48×48px. Respeta `prefers-reduced-motion`.
 - **JavaScript Vanilla:** manipulación del DOM, delegación de eventos, `IntersectionObserver`, `FormData`, `localStorage` protegido con `try...catch`, `fetch` asíncrono con gestión de estados.
 
-## 6. Ejecutar en local
+## 6. Herramientas y tecnologías utilizadas
+
+| Herramienta | Tipo | Uso en el proyecto |
+|---|---|---|
+| **HTML5** | Lenguaje de marcas | Estructura semántica, tablas, formularios accesibles. |
+| **CSS3** | Lenguaje de estilos | Diseño Mobile-First, CSS Grid, Flexbox, variables, modo oscuro. |
+| **JavaScript Vanilla (ES6+)** | Lenguaje de programación | Filtro dinámico, manipulación del DOM, `fetch` + `async/await`, validación. |
+| **Git** | Control de versiones | Historial de commits progresivo del proyecto. |
+| **GitHub** | Repositorio remoto | Alojamiento público del código y la documentación. |
+| **Vercel** | Plataforma de despliegue | Publicación continua: cada `push` a `main` actualiza la web. |
+| **TheMealDB API** | API REST pública | Datos de recetas del mundo en tiempo real. |
+| **Google Fonts** | Tipografías web | Poppins (títulos) y Open Sans (texto). |
+| **Material Palette** | Diseño | Selección de la paleta Deep Orange + Light Green. |
+| **Playwright** | Pruebas automatizadas | Comprobación de la web en móvil y escritorio y capturas del README. |
+| **Claude (Anthropic)** | Asistente de IA | Ver la Declaración Transparente de IA. |
+
+## 7. Ejecutar en local
 
 No necesita instalación: abre `index.html` en el navegador o usa la extensión *Live Server* de VS Code.
 
-## 7. Declaración Transparente de IA
+## 8. Declaración Transparente de IA
 
-| Herramienta | Uso |
+| Herramienta de IA | Tareas concretas |
 |---|---|
-| **Claude (Anthropic)** | Generó la propuesta de diseño, el código HTML, CSS y JavaScript, los bocetos de maquetación, las capturas y este README, y ayudó a configurar el repositorio de GitHub y el despliegue en Vercel. El alumno eligió la temática, revisó el resultado y realizó las pruebas finales. |
+| **Claude (Anthropic)** | Propuesta de diseño y bocetos de maquetación; código HTML, CSS y JavaScript; capturas y redacción de este README; ayuda para configurar el repositorio de GitHub, el historial de commits y el despliegue en Vercel; corrección del indicador de sección activa del menú. |
+
+**Aportación del alumno:**
+- Elección de la temática (recetario de cocina) y de la API a consumir.
+- Revisión del resultado y pruebas funcionales en su navegador.
+- Detección y reporte de un fallo real: al pulsar «Explorar API» el menú marcaba «Planificador» en pantallas grandes; se corrigió en el commit `fix: marcar en el menú la sección visible…`.
+- Creación y gestión de las cuentas de GitHub y Vercel, autorización de la integración entre ambas y comprobación de los enlaces finales.
 
 ---
 © 2026 Elías Serrano Daza · La Salle FP · Datos de recetas del mundo: [TheMealDB](https://www.themealdb.com/)
