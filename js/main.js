@@ -174,19 +174,53 @@ $$('.nav-link').forEach((link) => {
 
 /* --- Indicador de sección activa en el menú --- */
 const enlacesNav = $$('.nav-link');
-const observador = new IntersectionObserver((entradas) => {
-  entradas.forEach((entrada) => {
-    if (!entrada.isIntersecting) return;
-    enlacesNav.forEach((link) => {
-      const activo = link.getAttribute('href') === `#${entrada.target.id}`;
-      link.classList.toggle('is-active', activo);
-      if (activo) link.setAttribute('aria-current', 'true');
-      else link.removeAttribute('aria-current');
-    });
-  });
-}, { rootMargin: '-45% 0px -50% 0px' });
+const secciones = $$('main > section');
+const cabecera = $('.site-header');
+let seccionPulsada = null; // sección elegida en el menú mientras dura el desplazamiento
 
-$$('main > section').forEach((seccion) => observador.observe(seccion));
+function marcarActivo(id) {
+  enlacesNav.forEach((link) => {
+    const activo = link.getAttribute('href') === `#${id}`;
+    link.classList.toggle('is-active', activo);
+    if (activo) link.setAttribute('aria-current', 'true');
+    else link.removeAttribute('aria-current');
+  });
+}
+
+// La sección activa es la última cuyo inicio ya ha pasado por debajo de la cabecera
+function actualizarActivo() {
+  if (seccionPulsada) return;
+  const limite = cabecera.getBoundingClientRect().bottom + 100;
+  let actual = secciones[0];
+  secciones.forEach((seccion) => {
+    if (seccion.getBoundingClientRect().top <= limite) actual = seccion;
+  });
+  marcarActivo(actual.id);
+}
+
+let pendiente = false;
+window.addEventListener('scroll', () => {
+  if (pendiente) return;
+  pendiente = true;
+  requestAnimationFrame(() => { actualizarActivo(); pendiente = false; });
+}, { passive: true });
+
+// Al pulsar un enlace del menú se marca esa sección aunque la página
+// no pueda bajar más (secciones cortas al final de la página)
+let temporizador;
+enlacesNav.forEach((link) => {
+  link.addEventListener('click', () => {
+    seccionPulsada = link.getAttribute('href').slice(1);
+    marcarActivo(seccionPulsada);
+    clearTimeout(temporizador);
+    temporizador = setTimeout(() => { seccionPulsada = null; }, 1000);
+  });
+});
+
+// Si el usuario hace scroll con la rueda o el dedo, vuelve el modo automático
+['wheel', 'touchmove', 'keydown'].forEach((evento) => {
+  window.addEventListener(evento, () => { seccionPulsada = null; }, { passive: true });
+});
 
 /* --- Modo oscuro / claro --- */
 const btnTema = $('#btn-theme');
@@ -408,3 +442,4 @@ tablaMenu.addEventListener('click', (e) => {
 aplicarTema(leer('cucharon-tema') === 'oscuro');
 aplicarEscala();
 filtrarRecetas();
+actualizarActivo();
