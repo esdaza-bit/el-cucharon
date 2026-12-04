@@ -671,3 +671,83 @@ select:focus {
 .site-footer a { color: var(--color-primary-light); }
 :root.dark .site-footer { background-color: #0f0c0b; color: var(--color-text); }
 
+/* ---------- 9. MEDIA QUERIES ---------- */
+
+/* Móvil grande */
+@media (min-width: 25em) {
+  .brand-name { display: inline; }
+}
+
+/* Tablet */
+@media (min-width: 40em) {
+  .card-grid { grid-template-columns: repeat(2, 1fr); }
+  .filters { grid-template-columns: 2fr 1fr 1fr; }
+  .filters .chips { grid-column: 1 / -1; }
+  .plan-form { grid-template-columns: repeat(2, 1fr); }
+  .plan-form .btn { grid-column: 1 / -1; justify-self: start; }
+  .api-form { grid-template-columns: 1fr auto; align-items: end; }
+  .section { padding: var(--space-l); }
+}
+
+/* Escritorio */
+@media (min-width: 64em) {
+  :root {
+    --fs-h1: 2.5rem;
+    --fs-h2: 1.75rem;
+  }
+
+  .menu-toggle { display: none; }
+
+  .site-header {
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    gap: var(--space-s);
+    align-items: center;
+    padding: var(--space-xs) var(--space-l);
+  }
+
+  .header-bar { display: contents; }
+  .brand { grid-column: 1; grid-row: 1; }
+  .header-tools { grid-column: 3; grid-row: 1; }
+
+  .main-nav {
+    display: block;
+    grid-column: 2;
+    grid-row: 1;
+    margin: 0;
+    justify-self: center;
+  }
+
+  .nav-list { flex-direction: row; padding: 0; }
+
+  .nav-link {
+    border-left: none;
+    border-bottom: 4px solid transparent;
+    border-radius: var(--radius) var(--radius) 0 0;
+  }
+
+  .nav-link.is-active { border-bottom-color: var(--color-primary); }
+
+  .site-main { padding: var(--space-l); }
+
+  .hero {
+    grid-template-columns: 3fr 2fr;
+    align-items: center;
+    padding: var(--space-xl);
+  }
+
+  .card-grid { grid-template-columns: repeat(3, 1fr); }
+  .filters { grid-template-columns: 2fr 1fr 1fr 2fr; align-items: end; }
+  .filters .chips { grid-column: auto; }
+  .plan-form { grid-template-columns: repeat(3, 1fr); align-items: start; }
+  .plan-form .btn { grid-column: auto; align-self: end; }
+}
+
+/* Respeta la preferencia de reducir animaciones */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    transition: none !important;
+    animation: none !important;
+    scroll-behavior: auto !important;
+  }
+}
