@@ -2,8 +2,215 @@
 <html lang="es">
 <head>
   <meta charset="UTF-8">
-  <title>El Cucharón</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="El Cucharón: recetas caseras y del mundo. Busca, filtra y planifica tu menú semanal.">
+  <title>El Cucharón | Recetas caseras y del mundo</title>
+  <link rel="icon" type="image/svg+xml" href="assets/logo.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600&family=Poppins:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+  <script src="js/data.js" defer></script>
+  <script src="js/main.js" defer></script>
 </head>
 <body>
+  <a class="skip-link" href="#contenido">Saltar al contenido</a>
+
+  <header class="site-header" id="cabecera">
+    <div class="header-bar">
+      <a class="brand" href="#inicio" aria-label="El Cucharón, ir al inicio">
+        <img src="assets/logo.svg" alt="Logo de El Cucharón: un cucharón naranja" width="48" height="48">
+        <span class="brand-name">El Cucharón</span>
+      </a>
+
+      <div class="header-tools" aria-label="Ajustes de visualización">
+        <button type="button" class="icon-btn" id="btn-font-down" aria-label="Reducir tamaño de letra" title="Reducir letra">A−</button>
+        <button type="button" class="icon-btn" id="btn-font-up" aria-label="Aumentar tamaño de letra" title="Aumentar letra">A+</button>
+        <button type="button" class="icon-btn" id="btn-theme" aria-pressed="false" aria-label="Activar modo oscuro" title="Modo oscuro">🌙</button>
+        <button type="button" class="icon-btn menu-toggle" id="btn-menu" aria-expanded="false" aria-controls="menu-principal" aria-label="Abrir menú">☰</button>
+      </div>
+    </div>
+
+    <nav class="main-nav" id="menu-principal" aria-label="Navegación principal">
+      <ul class="nav-list">
+        <li><a class="nav-link is-active" href="#inicio" aria-current="true">Inicio</a></li>
+        <li><a class="nav-link" href="#recetario">Recetario</a></li>
+        <li><a class="nav-link" href="#explorar">Explorar API</a></li>
+        <li><a class="nav-link" href="#planificador">Planificador</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="contenido" class="site-main">
+
+    <!-- ============ INICIO ============ -->
+    <section id="inicio" class="section hero" aria-labelledby="titulo-inicio">
+      <div class="hero-text">
+        <h1 id="titulo-inicio">Cocina rico, cocina fácil</h1>
+        <p>En <strong>El Cucharón</strong> encontrarás recetas caseras españolas y platos de todo el mundo. Filtra nuestro recetario, descubre recetas nuevas en tiempo real y organiza el menú de la semana.</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#recetario">Ver recetario</a>
+          <a class="btn btn-secondary" href="#explorar">Receta sorpresa</a>
+        </div>
+      </div>
+      <figure class="hero-figure">
+        <img src="assets/hero-olla.svg" alt="Ilustración de una olla humeante con verduras alrededor" width="320" height="240">
+      </figure>
+    </section>
+
+    <!-- ============ RECETARIO (filtro) ============ -->
+    <section id="recetario" class="section" aria-labelledby="titulo-recetario">
+      <h2 id="titulo-recetario">Recetario de la casa</h2>
+      <p>Busca por nombre o ingrediente y filtra por categoría y dificultad. Los resultados se actualizan mientras escribes.</p>
+
+      <div class="filters" role="search">
+        <div class="field">
+          <label for="filtro-texto">Buscar receta o ingrediente</label>
+          <input type="search" id="filtro-texto" placeholder="Ej.: tortilla, garbanzos…" autocomplete="off">
+        </div>
+        <div class="field">
+          <label for="filtro-categoria">Categoría</label>
+          <select id="filtro-categoria">
+            <option value="todas">Todas</option>
+            <option value="entrante">Entrantes</option>
+            <option value="principal">Principales</option>
+            <option value="postre">Postres</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="filtro-orden">Ordenar por</label>
+          <select id="filtro-orden">
+            <option value="nombre">Nombre (A-Z)</option>
+            <option value="tiempo">Tiempo (menor a mayor)</option>
+            <option value="dificultad">Dificultad</option>
+          </select>
+        </div>
+        <fieldset class="field chips">
+          <legend>Dificultad</legend>
+          <label class="chip"><input type="checkbox" name="dificultad" value="fácil" checked> Fácil</label>
+          <label class="chip"><input type="checkbox" name="dificultad" value="media" checked> Media</label>
+          <label class="chip"><input type="checkbox" name="dificultad" value="difícil" checked> Difícil</label>
+        </fieldset>
+      </div>
+
+      <p class="results-count" id="contador-recetas" aria-live="polite"></p>
+      <ul class="card-grid" id="lista-recetas"></ul>
+
+      <!-- Panel de detalles colapsable -->
+      <aside class="detail-panel" id="panel-detalle" aria-labelledby="detalle-titulo" hidden>
+        <div class="panel-head">
+          <h3 id="detalle-titulo">Detalle de la receta</h3>
+          <button type="button" class="icon-btn" id="btn-colapsar-detalle" aria-expanded="true" aria-controls="detalle-cuerpo" aria-label="Minimizar panel">▲</button>
+          <button type="button" class="icon-btn" id="btn-cerrar-detalle" aria-label="Cerrar panel">✕</button>
+        </div>
+        <div class="panel-body" id="detalle-cuerpo"></div>
+      </aside>
+
+      <h3>Tabla de tiempos y raciones</h3>
+      <div class="table-wrap">
+        <table class="data-table">
+          <caption>Resumen de las recetas del recetario de la casa</caption>
+          <thead>
+            <tr>
+              <th scope="col">Receta</th>
+              <th scope="col">Categoría</th>
+              <th scope="col">Tiempo</th>
+              <th scope="col">Raciones</th>
+              <th scope="col">Dificultad</th>
+            </tr>
+          </thead>
+          <tbody id="tabla-recetas"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- ============ EXPLORAR (API) ============ -->
+    <section id="explorar" class="section" aria-labelledby="titulo-explorar">
+      <h2 id="titulo-explorar">Explora recetas del mundo</h2>
+      <p>Consultamos en tiempo real la API pública <a href="https://www.themealdb.com/" target="_blank" rel="noopener">TheMealDB</a>. Busca un plato en inglés (por ejemplo <em>paella</em>, <em>chicken</em> o <em>cake</em>) o pide una receta al azar.</p>
+
+      <form class="api-form" id="form-api" novalidate>
+        <div class="field">
+          <label for="api-busqueda">Plato a buscar</label>
+          <input type="text" id="api-busqueda" name="busqueda" placeholder="Ej.: paella" minlength="2" required>
+        </div>
+        <div class="api-buttons">
+          <button type="submit" class="btn btn-primary">Buscar</button>
+          <button type="button" class="btn btn-secondary" id="btn-aleatoria">Receta sorpresa</button>
+        </div>
+      </form>
+
+      <div class="status" id="estado-api" role="status" aria-live="polite"></div>
+      <ul class="card-grid" id="resultados-api"></ul>
+    </section>
+
+    <!-- ============ PLANIFICADOR (formulario) ============ -->
+    <section id="planificador" class="section" aria-labelledby="titulo-planificador">
+      <h2 id="titulo-planificador">Planificador del menú semanal</h2>
+      <p>Apunta qué vas a cocinar cada día. Todos los campos marcados con * son obligatorios.</p>
+
+      <form class="plan-form" id="form-plan">
+        <div class="field">
+          <label for="plan-nombre">Tu nombre *</label>
+          <input type="text" id="plan-nombre" name="nombre" required minlength="2" maxlength="40" placeholder="Ej.: Lucía" autocomplete="given-name">
+          <small class="hint" id="plan-nombre-hint">Entre 2 y 40 caracteres.</small>
+        </div>
+        <div class="field">
+          <label for="plan-email">Correo electrónico *</label>
+          <input type="email" id="plan-email" name="email" required placeholder="tu@correo.com" autocomplete="email">
+          <small class="hint">Te enviaríamos la lista de la compra.</small>
+        </div>
+        <div class="field">
+          <label for="plan-dia">Día de la semana *</label>
+          <select id="plan-dia" name="dia" required>
+            <option value="">— Elige un día —</option>
+            <option>Lunes</option>
+            <option>Martes</option>
+            <option>Miércoles</option>
+            <option>Jueves</option>
+            <option>Viernes</option>
+            <option>Sábado</option>
+            <option>Domingo</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="plan-receta">Receta *</label>
+          <select id="plan-receta" name="receta" required>
+            <option value="">— Elige una receta —</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="plan-comensales">Comensales *</label>
+          <input type="number" id="plan-comensales" name="comensales" required min="1" max="12" value="2">
+        </div>
+        <button type="submit" class="btn btn-primary" id="btn-plan" disabled>Añadir al menú</button>
+      </form>
+
+      <p class="status" id="estado-plan" role="status" aria-live="polite"></p>
+
+      <div class="table-wrap">
+        <table class="data-table">
+          <caption>Tu menú de la semana</caption>
+          <thead>
+            <tr>
+              <th scope="col">Día</th>
+              <th scope="col">Receta</th>
+              <th scope="col">Comensales</th>
+              <th scope="col"><span class="visually-hidden">Acciones</span></th>
+            </tr>
+          </thead>
+          <tbody id="tabla-menu">
+            <tr class="empty-row"><td colspan="4">Todavía no has añadido ningún plato.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>© 2026 El Cucharón · Práctica M04 Lenguajes de Marcas · La Salle FP</p>
+    <p>Datos de recetas del mundo: <a href="https://www.themealdb.com/api.php" target="_blank" rel="noopener">TheMealDB API</a></p>
+    <a class="btn btn-ghost" href="#inicio">Volver arriba ↑</a>
+  </footer>
 </body>
 </html>
