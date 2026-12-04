@@ -2,8 +2,8 @@
 
 Aplicación web interactiva hecha con **HTML5, CSS3 y JavaScript Vanilla** (sin librerías ni frameworks) para la práctica **M04 · Lenguajes de Marcas — ENDTERM** (La Salle FP).
 
-- 🌐 **Web desplegada (Vercel):** {{VERCEL_URL}}
-- 📦 **Repositorio (GitHub):** {{GITHUB_URL}}
+- 🌐 **Web desplegada (Vercel):** https://el-cucharon.vercel.app
+- 📦 **Repositorio (GitHub):** https://github.com/esdaza-bit/el-cucharon
 
 ![Inicio en escritorio](assets/capturas/01-inicio-escritorio.png)
 
@@ -23,8 +23,8 @@ Aplicación web interactiva hecha con **HTML5, CSS3 y JavaScript Vanilla** (sin 
 | **Nombre y URL API externa** | **TheMealDB** (gratuita, sin clave) · `https://www.themealdb.com/api/json/v1/1/search.php?s={plato}` y `https://www.themealdb.com/api/json/v1/1/random.php` |
 | **Tipografía principal** | **Poppins** (600/700) · H1: 32px (40px en escritorio), H2: 24px (28px en escritorio), H3: 18px. |
 | **Tipografía secundaria** | **Open Sans** (400/600) · párrafo 16px (1rem), texto pequeño 14px. |
-| **Repositorio GitHub** | {{GITHUB_URL}} |
-| **Despliegue Vercel** | {{VERCEL_URL}} |
+| **Repositorio GitHub** | https://github.com/esdaza-bit/el-cucharon |
+| **Despliegue Vercel** | https://el-cucharon.vercel.app |
 
 ## 2. Bocetos (diseño previo)
 
