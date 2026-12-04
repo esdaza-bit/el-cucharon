@@ -301,7 +301,8 @@ function pintarPlatosApi(platos) {
     li.className = 'card card-api';
     const ingredientes = ingredientesDe(plato);
     li.innerHTML = `
-      <img class="card-img" src="${plato.strMealThumb}" alt="Foto del plato ${plato.strMeal}" loading="lazy" width="250" height="250">
+      <img class="card-img" src="${plato.strMealThumb}/medium" alt="Foto del plato ${plato.strMeal}" width="350" height="350"
+           onerror="this.onerror=null; this.src='${plato.strMealThumb}'">
       <div class="card-body">
         <h4 class="card-title">${plato.strMeal}</h4>
         <ul class="tags">
