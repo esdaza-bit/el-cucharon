@@ -117,9 +117,24 @@ No necesita instalación: abre `index.html` en el navegador o usa la extensión 
 
 ## 8. Declaración Transparente de IA
 
-| Herramienta de IA | Tareas concretas |
+### Herramientas utilizadas
+
+| Herramienta | Tareas concretas |
 |---|---|
-| **Claude (Anthropic)** | Propuesta de diseño y bocetos de maquetación; código HTML, CSS y JavaScript; capturas y redacción de este README; ayuda para configurar el repositorio de GitHub, el historial de commits y el despliegue en Vercel; corrección del indicador de sección activa del menú. |
+| **Claude (Anthropic)** | Elaboración de los bocetos iniciales de diseño y maquetación; asistencia en la generación, revisión y corrección de código HTML, CSS y JavaScript; resolución de errores y propuestas de mejora. |
+| **ChatGPT (OpenAI)** | Asesoramiento técnico, resolución de dudas de programación, explicación de código y propuestas de mejoras para el proyecto. |
+| **Visual Studio Code** | Entorno de desarrollo utilizado para escribir, editar, organizar y revisar el código fuente del proyecto. |
+| **Git** | Control de versiones, seguimiento de cambios y organización del historial de modificaciones. |
+| **GitHub** | Creación y configuración del repositorio, almacenamiento del código fuente y gestión de los commits. |
+| **Vercel** | Despliegue y publicación de la página web para permitir su acceso a través de Internet. |
+| **Google Chrome** | Visualización, comprobación y pruebas de funcionamiento de la página web durante el desarrollo. |
+| **Chrome DevTools** | Inspección de elementos HTML, depuración de JavaScript, revisión de estilos CSS y comprobación del diseño responsive. |
+
+### Autoría del proyecto
+
+El desarrollo del proyecto ha sido realizado principalmente por el alumno. El diseño visual, la implementación y adaptación del código, la realización de las capturas de pantalla, la elaboración de este README, la configuración del repositorio de GitHub y el despliegue final en Vercel han sido responsabilidad propia.
+
+Se han utilizado herramientas de inteligencia artificial, principalmente Claude y ChatGPT, como apoyo durante el proceso de desarrollo, especialmente para la elaboración de bocetos iniciales, la resolución de dudas técnicas, la revisión del código y la propuesta de mejoras.
 
 **Aportación del alumno:**
 - Elección de la temática (recetario de cocina) y de la API a consumir.
