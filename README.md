@@ -32,15 +32,13 @@ Aplicación web interactiva hecha con **HTML5, CSS3 y JavaScript Vanilla** (sin 
 |---|---|
 | ![Boceto móvil](assets/boceto-mobile.jpg) | ![Boceto escritorio](assets/boceto-desktop.jpg) |
 
-### Bocetos en Figma
+### Bocetos dibujados en Figma
 
-Los dos bocetos se han montado en un archivo de Figma: [El Cucharón - Bocetos M04](https://www.figma.com/design/BNgWAhb6y5UJRkhEwVu9Dv/El-Cuchar%C3%B3n---Bocetos-M04).
+Los dos bocetos se han dibujado en Figma con marcos de auto-layout, rectángulos, botones y textos editables (no son imágenes pegadas). Archivo: [El Cucharón - Bocetos M04](https://www.figma.com/design/BNgWAhb6y5UJRkhEwVu9Dv/El-Cuchar%C3%B3n---Bocetos-M04).
 
-![Bocetos en Figma: vista general](assets/figma/figma-bocetos-general.jpg)
-
-| Boceto móvil en Figma | Boceto escritorio en Figma |
+| Boceto móvil en Figma (DIB02) | Boceto escritorio en Figma (DIB03) |
 |---|---|
-| ![Boceto móvil en Figma](assets/figma/figma-boceto-movil.jpg) | ![Boceto escritorio en Figma](assets/figma/figma-boceto-escritorio.jpg) |
+| ![Boceto móvil dibujado en Figma](assets/figma/figma-boceto-movil.png) | ![Boceto escritorio dibujado en Figma](assets/figma/figma-boceto-escritorio.png) |
 
 ## 3. Estructura del proyecto
 
