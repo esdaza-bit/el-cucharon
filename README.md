@@ -34,7 +34,7 @@ Aplicación web interactiva hecha con **HTML5, CSS3 y JavaScript Vanilla** (sin 
 
 ### Bocetos dibujados en Figma
 
-Los dos bocetos se han dibujado en Figma con marcos de auto-layout, rectángulos, botones y textos editables (no son imágenes pegadas). Archivo: [El Cucharón - Bocetos M04](https://www.figma.com/design/BNgWAhb6y5UJRkhEwVu9Dv/El-Cuchar%C3%B3n---Bocetos-M04).
+Los dos bocetos se han dibujado en Figma con marcos de auto-layout, rectángulos, botones y textos editables. Archivo: [El Cucharón - Bocetos M04](https://www.figma.com/design/BNgWAhb6y5UJRkhEwVu9Dv/El-Cuchar%C3%B3n---Bocetos-M04).
 
 | Boceto móvil en Figma (DIB02) | Boceto escritorio en Figma (DIB03) |
 |---|---|
